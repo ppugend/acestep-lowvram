@@ -7,6 +7,18 @@ Generation produced NaN or Inf latents
 Float16 overflow on pre-Ampere GPU
 ```
 
+## Purpose
+This repository exists to make songs with lyrics work on these cards. The problem has been reported to ACE-Step several times:
+
+| Issue | Reported on | Problem |
+|---|---|---|
+| [#1055](https://github.com/ACE-Music/ACE-Step-1.5/issues/1055) | Tesla P40 | Songs with lyrics give NaN; instrumentals work |
+| [#1243](https://github.com/ACE-Music/ACE-Step-1.5/issues/1243) | Tesla T4 | Songs with lyrics give NaN; instrumentals work |
+| [#948](https://github.com/ACE-Music/ACE-Step-1.5/issues/948) | Tesla T4 (Colab) | Songs with lyrics give NaN; instrumentals and short lyrics work |
+| [#1274](https://github.com/ACE-Music/ACE-Step-1.5/issues/1274) | Quadro RTX 6000 | Every generation gives NaN in fp16 |
+
+All four were closed for inactivity, and the version used here (December 2026) still fails without the fix. The fix was tested on a GTX 1070 Ti, not on the cards in the table.
+
 It downloads a known ACE-Step version, applies the fix, and opens the GUI with the models loaded and the settings filled in.
 
 ## You need
