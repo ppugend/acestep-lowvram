@@ -17,9 +17,9 @@ This repository exists to make songs with lyrics work on these cards. The proble
 | [#948](https://github.com/ACE-Music/ACE-Step-1.5/issues/948) | Tesla T4 (Colab) | Songs with lyrics give NaN; instrumentals and short lyrics work |
 | [#1274](https://github.com/ACE-Music/ACE-Step-1.5/issues/1274) | Quadro RTX 6000 | Every generation gives NaN in fp16 |
 
-All four were closed for inactivity, and the version used here (December 2026) still fails without the fix. The fix was tested on a GTX 1070 Ti, not on the cards in the table.
+All four were closed for inactivity, and ACE-Step's newest code as of December 2026 still fails without the fix. The fix was tested on a GTX 1070 Ti, not on the cards in the table.
 
-It downloads a known ACE-Step version, applies the fix, and opens the GUI with the models loaded and the settings filled in.
+It downloads the newest compatible ACE-Step release, applies the fix, and opens the GUI with the models loaded and the settings filled in.
 
 ## You need
 - An NVIDIA card with a current driver
@@ -51,28 +51,40 @@ Edit `settings.ini` for the lyrics language (**the default is Korean, `ko`**), s
 | `uv is missing` or `Git is missing` | Install it, open a new terminal window and run setup again |
 | `Port 7860 is in use` | Close the window that is already running, or change `port` in `settings.ini` |
 | Out of GPU memory | Set `batch_size = 1` in `settings.ini`; if that is not enough, `lyric_planner = off` |
-| `[fp16-fix] WARNING` | The fix was not applied. Restore the original `ACESTEP_VERSION` and run setup again |
+| `[fp16-fix] WARNING` | The fix was not applied. Write a tested version (see "Tested on") in `ACESTEP_VERSION` and run setup again |
 
 ## How it works
 In fp16, one calculation at the end of the lyric encoder goes past fp16's maximum (65504) and turns the whole song into NaN. Only that calculation is done in fp32. ACE-Step's files are not changed; the fix is applied in memory at start (`launcher/fp16_fix.py`).
 
 The cause and the fix come from ACE-Step [PR #1352](https://github.com/ACE-Music/ACE-Step-1.5/pull/1352). Once ACE-Step includes it, you no longer need this repository.
 
-## Another ACE-Step version
-Change the text in `ACESTEP_VERSION` and run setup again. It can be one of these:
+## Choosing the ACE-Step version
+The version is set in `ACESTEP_VERSION`. See the [list of ACE-Step tags](https://github.com/ACE-Music/ACE-Step-1.5/tags) for the versions you can use.
 
 | Value | Example | Meaning |
 |---|---|---|
-| Commit hash, all 40 characters | `2e59c9d00d62c86ddb3d3b779203a20663f001f7` | Always the same version (safest) |
-| Tag | `v0.1.8` | A released version |
-| Branch | `main` | The newest version at the time you run setup |
+| Semver range (**default**) | `^0.1.8` | The newest release from 0.1.8 up to, but not including, 0.2.0 |
+| Tag | `v0.1.8` | Exactly that release |
+| Commit hash, all 40 characters | `2e59c9d00d62c86ddb3d3b779203a20663f001f7` | Exactly that commit |
+| Branch | `main` | The newest code, released or not |
 
-Downloaded models and your songs are kept. Setup ends with a quick check of the fix; if it says `SETUP FAILED`, put the original value back and run setup again.
+`^0.1.8` matches every 0.1.x release from 0.1.8 on (0.1.8, 0.1.9, 0.1.10, ...), and setup takes the newest one. It never takes 0.2.0 or later. To allow those, write for example `^0.2.0` once such a release exists. An empty file means `^0.1.8`.
 
-Only the version listed there by default has been tested.
+### Changing the version after installing
+1. Close the terminal window if the GUI is running.
+2. Edit `ACESTEP_VERSION` and save it.
+3. Run `setup.bat` (Linux: `./setup.sh`) again.
+4. Start as usual with `start.bat` (Linux: `./start.sh`).
+
+To get a newer compatible release, do the same without step 2. Start alone never changes the version.
+
+Setup keeps downloaded models and your songs, but **replaces ACE-Step's own files**: any edits you made inside `ACE-Step-1.5` are discarded.
+
+A compatible version number does not guarantee that the fix still fits, so setup ends with a quick check of it. If it says `SETUP FAILED`, write a tested version from the list below and run setup again.
 
 ## Tested on
 - Windows, GTX 1070 Ti 8 GB: songs of about 1 minute with Korean lyrics, one per click, default settings
+- ACE-Step versions: `v0.1.8` and `2e59c9d00d62c86ddb3d3b779203a20663f001f7`
 - Windows: a fresh install, including the model download
 - Linux: scripts are included but **have not been run yet**
 - Songs over 3 minutes and more than one song per click have not been tested

@@ -49,7 +49,7 @@ def install():
             state = fix_model(model)
             if state == "not-found":
                 print("[fp16-fix] WARNING: this ACE-Step version has a different model layout; the fix was NOT "
-                      "applied. Use the version in ACESTEP_VERSION that this repository ships with.", flush=True)
+                      "applied. Write a tested version (see README.md) in ACESTEP_VERSION and run setup again.", flush=True)
             else:
                 print(f"[fp16-fix] lyric encoder fix: {state}", flush=True)
         return model
