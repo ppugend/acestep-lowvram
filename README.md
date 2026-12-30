@@ -47,7 +47,17 @@ In fp16, one calculation at the end of the lyric encoder goes past fp16's maximu
 The cause and the fix come from ACE-Step [PR #1352](https://github.com/ACE-Music/ACE-Step-1.5/pull/1352). Once ACE-Step includes it, you no longer need this repository.
 
 ## Another ACE-Step version
-Put the commit in `ACESTEP_VERSION` and run setup again. Only the version listed there by default has been tested.
+Change the text in `ACESTEP_VERSION` and run setup again. It can be one of these:
+
+| Value | Example | Meaning |
+|---|---|---|
+| Commit hash, all 40 characters | `2e59c9d00d62c86ddb3d3b779203a20663f001f7` | Always the same version (safest) |
+| Tag | `v0.1.8` | A released version |
+| Branch | `main` | The newest version at the time you run setup |
+
+Downloaded models and your songs are kept. Setup ends with a quick check of the fix; if it says `SETUP FAILED`, put the original value back and run setup again.
+
+Only the version listed there by default has been tested.
 
 ## Tested on
 - Windows, GTX 1070 Ti 8 GB: songs of about 1 minute with Korean lyrics, one per click, default settings
