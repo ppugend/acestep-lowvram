@@ -38,6 +38,8 @@ cd acestep-lowvram
 | 1. Once | `setup.bat` | `./setup.sh` |
 | 2. Every time | `start.bat` | `./start.sh` |
 
+On Windows, setup asks whether to create a desktop shortcut for `start.bat`. If you move the folder, run setup again to renew it.
+
 When the browser opens, enter a music caption and lyrics and press **Generate Music**. The first start takes long because it downloads the models. Songs are saved in `ACE-Step-1.5/gradio_outputs`.
 
 To stop, close the terminal window. Closing only the browser leaves it running.

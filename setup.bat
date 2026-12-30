@@ -19,7 +19,15 @@ popd
 ACE-Step-1.5\.venv\Scripts\python.exe -X utf8 launcher\check.py || goto fail
 echo.
 echo Setup finished. Run start.bat. The first start also downloads the models (about 10 GB).
-if not defined NOPAUSE pause
+if defined NOPAUSE exit /b 0
+echo.
+powershell -NoProfile -ExecutionPolicy Bypass -File launcher\shortcut.ps1 -Check
+if errorlevel 1 goto done
+choice /c YN /m "Create a desktop shortcut for start.bat"
+if errorlevel 2 goto done
+powershell -NoProfile -ExecutionPolicy Bypass -File launcher\shortcut.ps1
+:done
+pause
 exit /b 0
 :fail
 echo.
