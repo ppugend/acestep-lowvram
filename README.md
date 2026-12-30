@@ -47,12 +47,29 @@ To stop, close the terminal window. Closing only the browser leaves it running.
 ## Settings
 Edit `settings.ini` for the lyrics language (**the default is Korean, `ko`**), song length, songs per click, file format and more. Save the file and start again to apply it.
 
+### Changing the lyric planner model
+The lyric planner is the language model that plans the song from your caption and lyrics before the music is made (**Think** in the GUI). Set it in `settings.ini`:
+
+```
+lyric_planner = 1.7B
+```
+
+| Value | Download | Notes |
+|---|---|---|
+| `1.7B` (**default**) | included | Tested with 8 GB of GPU memory |
+| `0.6B` | 1.3 GB | Faster and needs less memory |
+| `4B` | about 8 GB | Not tested. ACE-Step uses 1.7B instead on cards below 20 GB |
+| `off` | none | No planner: least memory |
+| `auto` | depends | ACE-Step's choice: off up to 6 GB, 0.6B up to 12 GB, 1.7B up to 24 GB, 4B above |
+
+A model that is missing is downloaded at the next start. With less than 8 GB of GPU memory, use `auto`.
+
 ## Troubleshooting
 | Problem | What to do |
 |---|---|
 | `uv is missing` or `Git is missing` | Install it, open a new terminal window and run setup again |
 | `Port 7860 is in use` | Close the window that is already running, or change `port` in `settings.ini` |
-| Out of GPU memory | Set `batch_size = 1` in `settings.ini`; if that is not enough, `lyric_planner = off` |
+| Out of GPU memory | Set `batch_size = 1` in `settings.ini`; then try `lyric_planner = 0.6B`, and `off` if that is not enough |
 | `[fp16-fix] WARNING` | The fix was not applied. Write a tested version (see "Tested on") in `ACESTEP_VERSION` and run setup again |
 
 ## How it works
@@ -85,7 +102,9 @@ Setup keeps downloaded models and your songs, but **replaces ACE-Step's own file
 A compatible version number does not guarantee that the fix still fits, so setup ends with a quick check of it. If it says `SETUP FAILED`, write a tested version from the list below and run setup again.
 
 ## Tested on
-- Windows, GTX 1070 Ti 8 GB: songs of about 1 minute with Korean lyrics, one per click, default settings
+- Windows, GTX 1070 Ti 8 GB, Korean lyrics, one song per click:
+  - `1.7B` planner (default): a 2:45 song took about 2.5 minutes, with a peak of 6.8 GB of GPU memory in use
+  - `0.6B` planner: songs of about 1 minute took about 45 seconds
 - ACE-Step versions: `v0.1.8` and `2e59c9d00d62c86ddb3d3b779203a20663f001f7`
 - Windows: a fresh install, including the model download
 - Linux: scripts are included but **have not been run yet**
